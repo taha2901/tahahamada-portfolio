@@ -38,6 +38,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       "GEO",
     ],
     alternates: { canonical: `/${locale}`, languages: { en: "/en", ar: "/ar" } },
+    verification: {
+      google: "U7-Gmlfa6cBm9CfTH_xNSIbWx0ZdWDri5rPSSOBIHUs",
+      other: {
+        "msvalidate.01": "48BA2CAB031DD6A544A35CCC4FA28004",
+      },
+    },
     openGraph: {
       title,
       description: t.heroSub,
