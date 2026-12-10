@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { dict, isLocale, locales, pick, projectName, projectTagline, projects, type Locale, type Project } from "@/lib/content";
+import { dict, isLocale, locales, pick, profile, projectName, projectTagline, projects, type Locale, type Project } from "@/lib/content";
 import { Arrow, Cover, Pill } from "@/components/bits";
+import { BrowserPreview } from "@/components/BrowserPreview";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: projectName(p, locale),
     description: pick(locale, p.description, p.descriptionAr),
-    openGraph: { images: [p.images[0]] },
+    openGraph: { images: [locale === "ar" && p.coverAr ? p.coverAr : p.images[0]] },
     alternates: { canonical: `/${locale}/work/${slug}`, languages: { en: `/en/work/${slug}`, ar: `/ar/work/${slug}` } },
   };
 }
@@ -73,14 +74,33 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const landscapes = gallery.filter((g) => !g.portrait);
 
   const links = [
-    p.liveDemoUrl && { label: t.live, href: p.liveDemoUrl, primary: true },
+    p.liveDemoUrl && { label: t.visitLive, href: p.liveDemoUrl, primary: true, externalSeo: true },
     p.apkUrl && { label: t.apk, href: p.apkUrl, primary: !p.liveDemoUrl },
     p.videoUrl && { label: t.video, href: p.videoUrl },
     p.githubUrl && { label: t.code, href: p.githubUrl },
-  ].filter(Boolean) as { label: string; href: string; primary?: boolean }[];
+  ].filter(Boolean) as { label: string; href: string; primary?: boolean; externalSeo?: boolean }[];
+
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@type": p.category === "Web" ? "WebSite" : "SoftwareApplication",
+    name: pick(locale, p.title, p.titleAr),
+    description: pick(locale, p.detailDescription || p.description, p.detailDescriptionAr || p.descriptionAr),
+    url: p.liveDemoUrl || `${profile.site}/${locale}/work/${p.slug}`,
+    mainEntityOfPage: `${profile.site}/${locale}/work/${p.slug}`,
+    image: `${profile.site}${locale === "ar" && p.coverAr ? p.coverAr : p.images[0]}`,
+    keywords: p.techStack.join(", "),
+    creator: {
+      "@type": "Person",
+      "@id": `${profile.site}/#person`,
+      name: profile.fullName.en,
+      url: profile.site,
+    },
+    ...(p.category !== "Web" ? { applicationCategory: p.category === "Desktop" ? "DesktopApplication" : "MobileApplication" } : {}),
+  };
 
   return (
     <article className="mx-auto max-w-6xl px-4 sm:px-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }} />
       <header className="pb-10 pt-10 md:pt-16">
         <Link href={`/${locale}#work`} className="group inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
           <span className="transition-transform group-hover:-translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-1">←</span> {t.backHome}
@@ -100,8 +120,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
                   key={l.label}
                   href={l.href}
                   target="_blank"
-                  rel="noreferrer"
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm ${l.primary ? "bg-accent text-accent-ink" : "border border-line hover:border-ink"}`}
+                  rel={l.externalSeo ? "noopener" : "noreferrer"}
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium ${l.primary ? "bg-accent text-accent-ink transition-transform hover:-translate-y-0.5" : "border border-line hover:border-ink"}`}
                 >
                   {l.label} <Arrow />
                 </a>
@@ -112,7 +132,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </div>
       </header>
 
-      <Cover p={p} alt={projectName(p, locale)} priority sizes="(min-width: 1152px) 1100px, 100vw" />
+      {p.browserPreview && p.liveDemoUrl && p.browserScreens?.length ? (
+        <BrowserPreview url={p.liveDemoUrl} locale={locale} screens={p.browserScreens} title={projectName(p, locale)} priority />
+      ) : (
+        <Cover p={p} alt={projectName(p, locale)} priority sizes="(min-width: 1152px) 1100px, 100vw" />
+      )}
 
       <dl className="mt-8 grid gap-6 border-b border-line pb-10 sm:grid-cols-3">
         <div>
@@ -127,6 +151,12 @@ export default async function ProjectPage({ params }: { params: Params }) {
             ))}
           </dd>
         </div>
+        {p.client && (
+          <div className="sm:col-span-3">
+            <dt className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">{t.clientLabel}</dt>
+            <dd className="text-ink-2">{pick(locale, p.client, p.clientAr)}</dd>
+          </div>
+        )}
         {p.status && (
           <div className="sm:col-span-3">
             <dt className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">{t.status}</dt>
@@ -176,8 +206,14 @@ export default async function ProjectPage({ params }: { params: Params }) {
             <div className="mb-6 grid gap-6 md:grid-cols-2">
               {landscapes.map((g) => (
                 <figure key={g.src}>
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-[6px] bg-paper-2">
-                    <Image src={g.src} alt={g.caption} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-contain" />
+                  <div className={`relative aspect-[16/10] overflow-hidden rounded-[6px] bg-paper-2 ${p.browserPreview ? "border border-line" : ""}`}>
+                    <Image
+                      src={g.src}
+                      alt={g.caption}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className={p.browserPreview ? "object-cover object-top" : "object-contain"}
+                    />
                   </div>
                   {g.caption && <figcaption className="mt-2 text-sm text-muted">{g.caption}</figcaption>}
                 </figure>

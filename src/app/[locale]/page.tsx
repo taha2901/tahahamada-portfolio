@@ -5,6 +5,7 @@ import {
   projectName, projectTagline, services, stack, type Locale,
 } from "@/lib/content";
 import { Arrow, SectionHead } from "@/components/bits";
+import { BrowserCardMockup } from "@/components/BrowserPreview";
 import CairoClock from "@/components/CairoClock";
 import Archive from "@/components/Archive";
 import ContactForm from "@/components/ContactForm";
@@ -73,10 +74,80 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* Selected work */}
       <section className="pt-24">
         <SectionHead id="work" index="01" title={t.selected} note={t.selectedNote} />
-        {/* Bento: wide cards at 0 and 6 keep the 3-column rows full */}
+        {/* Bento: flagship full-width web showcase at 0, then wide cards at 1 and 7 keep the 3-column rows full */}
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((p, i) => {
-            const wide = i === 0 || i === 6;
+            if (p.browserPreview && p.liveDemoUrl) {
+              const coverSrc = locale === "ar" && p.coverAr ? p.coverAr : p.images[0];
+              const displayUrl = p.liveDemoUrl.replace(/^https?:\/\//, "");
+              return (
+                <article
+                  key={p.slug}
+                  className="relative grid gap-6 overflow-hidden rounded-2xl border border-line bg-paper-2 p-4 transition-colors hover:border-ink/40 sm:col-span-2 sm:p-6 lg:col-span-3 lg:grid-cols-12 lg:items-center lg:gap-8"
+                >
+                  <Link href={`/${locale}/work/${p.slug}`} className="group block lg:col-span-7" aria-label={projectName(p, locale)}>
+                    <BrowserCardMockup src={coverSrc} alt={projectName(p, locale)} displayUrl={displayUrl} priority={i === 0} />
+                  </Link>
+
+                  <div className="flex flex-col justify-between gap-5 lg:col-span-5">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-paper px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-ink">
+                          {t.cat[p.category]}
+                        </span>
+                        {p.badge && (
+                          <span className="rounded-full bg-accent px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-accent-ink">
+                            {p.badge}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="mt-4 font-display text-3xl leading-tight tracking-tight sm:text-4xl">
+                        <Link href={`/${locale}/work/${p.slug}`} className="transition-colors hover:text-accent">
+                          {projectName(p, locale)}
+                        </Link>
+                      </h3>
+                      {projectTagline(p, locale) && <p className="mt-1.5 text-sm font-medium text-accent">{projectTagline(p, locale)}</p>}
+                      <p className="mt-3 text-sm leading-relaxed text-ink-2">{pick(locale, p.description, p.descriptionAr)}</p>
+
+                      {p.stats && (
+                        <dl className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
+                          {p.stats.map((st) => (
+                            <div key={st.label} className="rounded-xl border border-line bg-paper px-3 py-2">
+                              <dt className="font-mono text-[10px] text-muted">{pick(locale, st.label, st.labelAr)}</dt>
+                              <dd className="mt-0.5 font-display text-2xl leading-none text-ink">{st.value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
+
+                      <p className="mt-4 font-mono text-[11px] text-muted" dir="ltr">
+                        {p.techStack.slice(0, 5).join("  ·  ")}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                      <a
+                        href={p.liveDemoUrl}
+                        target="_blank"
+                        rel="noopener"
+                        className="group/live inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-transform hover:-translate-y-0.5"
+                      >
+                        {t.visitLive} <Arrow className="transition-transform group-hover/live:-translate-y-0.5 ltr:group-hover/live:translate-x-0.5 rtl:group-hover/live:-translate-x-0.5" />
+                      </a>
+                      <Link
+                        href={`/${locale}/work/${p.slug}`}
+                        className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink"
+                      >
+                        {t.readCase} <Arrow />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            }
+
+            const wide = i === 1 || i === 7;
             const contain = p.coverFit === "contain" || p.imageFit === "contain";
             return (
               <Link
@@ -89,7 +160,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     src={p.images[0]}
                     alt={projectName(p, locale)}
                     fill
-                    priority={i === 0}
                     sizes={wide ? "(min-width: 1024px) 740px, 100vw" : "(min-width: 1024px) 370px, 50vw"}
                     className={`${contain ? "object-contain" : "object-cover"} transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
                   />
@@ -146,11 +216,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* Services */}
       <section className="pt-24">
         <SectionHead id="services" index="03" title={t.servicesTitle} />
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-12">
           {services.map((s, i) => (
             <article
               key={s.title}
-              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-paper-2 p-6 transition-colors hover:border-ink/40 ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}
+              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-paper-2 p-6 transition-colors hover:border-ink/40 ${i < 2 ? "lg:col-span-6" : "lg:col-span-3"}`}
             >
               <div className="flex items-center justify-between">
                 <span className="grid size-10 place-items-center rounded-xl border border-line bg-paper text-accent">
@@ -302,6 +372,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 function ServiceIcon({ i }: { i: number }) {
   const paths = [
     "M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2",
+    "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18",
     "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.3.3.5.7.5 1.1v1h6v-1c0-.4.2-.8.5-1.1A6 6 0 0 0 12 3z",
     "M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16",
     "M3 5h18v14H3zM3 9h18M8 9v10",

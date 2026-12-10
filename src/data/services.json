@@ -3,15 +3,22 @@
   "icon": "mobile",
   "title": "Flutter App Development",
   "titleAr": "تطوير تطبيقات Flutter",
-  "description": "One Flutter codebase for Android and iOS, with a separate desktop layout where the screen needs it.",
+  "description": "One Flutter codebase for Android and iOS, with a dedicated desktop layout where the screen needs it.",
   "descriptionAr": "كود Flutter واحد لأندرويد وiOS، وتخطيط ديسكتوب منفصل للشاشات اللي محتاجة كده."
+ },
+ {
+  "icon": "web",
+  "title": "Corporate Web Platforms (Next.js & SEO)",
+  "titleAr": "مواقع الشركات الاحترافية (Next.js & SEO)",
+  "description": "Multilingual corporate websites built with Next.js, React, and TypeScript — engineered for speed, RTL/LTR polish, Technical SEO, GEO, and production security.",
+  "descriptionAr": "مواقع شركات ومؤسسات متعددة اللغات بـ Next.js وReact وTypeScript — مصممة للأداء العالي، دعم كامل للعربي RTL، وتجهيز شامل للـ Technical SEO وGEO وهيدرز الأمان."
  },
  {
   "icon": "idea",
   "title": "Idea to Product",
   "titleAr": "من الفكرة إلى المنتج",
-  "description": "I take a concept through screens, state, and a signed build you can hand to real users.",
-  "descriptionAr": "آخد الفكرة من الشاشات لإدارة الحالة لنسخة موقّعة تقدر تديها لمستخدمين حقيقيين."
+  "description": "I take a concept through screens, state, and a signed build or live platform you can hand to real users.",
+  "descriptionAr": "آخد الفكرة من الشاشات لإدارة الحالة لنسخة موقّعة أو منصة حية تقدر تديها لمستخدمين حقيقيين."
  },
  {
   "icon": "api",
@@ -24,14 +31,14 @@
   "icon": "ui",
   "title": "UI Implementation",
   "titleAr": "تنفيذ الواجهات",
-  "description": "Turning a Figma file into Flutter widgets that hold up in Arabic RTL and English LTR.",
-  "descriptionAr": "تحويل ملف Figma لويدجت Flutter تشتغل صح بالعربي RTL والإنجليزي LTR."
+  "description": "Turning a Figma file into Flutter widgets or responsive web components that hold up in Arabic RTL and English LTR.",
+  "descriptionAr": "تحويل ملف Figma لويدجت Flutter أو مكونات ويب متجاوبة تشتغل صح بالعربي RTL والإنجليزي LTR."
  },
  {
   "icon": "deployment",
   "title": "Release & Deployment",
   "titleAr": "الإصدار والنشر",
-  "description": "Release builds, app signing, and publishing to Google Play.",
-  "descriptionAr": "بناء نسخ الإصدار، وتوقيع التطبيق، والنشر على Google Play."
+  "description": "Signed builds, App Store & Google Play publishing, and fast Vercel deployments with search console verification.",
+  "descriptionAr": "بناء نسخ الإصدار وتوقيعها، النشر على App Store وGoogle Play، أو إطلاق مواقع Next.js على Vercel وتوثيقها في محركات البحث."
  }
 ]

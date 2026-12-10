@@ -1,5 +1,208 @@
 [
  {
+  "title": "San United General Contracting — Official Corporate Platform (2026)",
+  "titleAr": "شركة سان المتحدة للمقاولات العامة — الموقع الرسمي (2026)",
+  "shortTitle": "San United General Contracting",
+  "shortTitleAr": "شركة سان المتحدة للمقاولات العامة",
+  "slug": "san-united",
+  "badge": "2026 · LIVE",
+  "browserPreview": true,
+  "coverAr": "/images/san-united/02-hero-ar.png",
+  "client": "First-Grade Classified Saudi General Contractor — executing flagship infrastructure projects for NEOM, National Water Company, Ministry of Municipalities & Housing, Royal Commission for Jubail & Yanbu, King Salman Park, and Royal Reserves.",
+  "clientAr": "مقاول عام سعودي مصنّف من الدرجة الأولى — ينفّذ مشاريع بنية تحتية كبرى مع نيوم، شركة المياه الوطنية، وزارة البلديات والإسكان، الهيئة الملكية للجبيل وينبع، حديقة الملك سلمان، والمحميات الملكية.",
+  "description": "Full 2026 redesign and engineering of the official trilingual corporate platform (AR RTL / EN / FR) for a First-Grade Saudi general contractor — featuring 41 project case studies, an interactive 367-unit fleet registry, QHSE & 18 ISO/EFQM accreditations, a 36-page profile viewer, 8-region KSA map, Technical SEO & GEO.",
+  "descriptionAr": "إعادة تصميم وتطوير كامل للنسخة الرسمية 2026 لموقع مقاول عام سعودي مصنّف من الدرجة الأولى بـ 3 لغات (عربي RTL افتراضي، إنجليزي، فرنسي) — يضم 41 دراسة حالة هندسية، سجل أسطول تفاعلي لـ 367 معدة وآلية، قسم QHSE و18 اعتماداً وشهادة ISO/EFQM، عارض بروفايل 36 صفحة، خريطة 8 مناطق بالمملكة، وتجهيز كامل للـ Technical SEO وGEO.",
+  "detailDescription": "The official 2026 digital headquarters for San United General Contracting, a First-Grade classified Saudi general contractor delivering earthworks, rock cutting, highways, and water infrastructure for NEOM, National Water Company, Ministry of Municipalities & Housing, Royal Commission for Jubail & Yanbu, King Salman Park, and the Royal Reserves. Built with Next.js 16 (App Router) and React 19 as a static export deployed on Vercel with full Technical SEO, Generative Engine Optimization (GEO), and hardened HTTP security headers.",
+  "detailDescriptionAr": "المنصة المؤسسية الرسمية بنسختها الجديدة 2026 لشركة سان المتحدة للمقاولات العامة، وهي مقاول عام سعودي مصنّف من الدرجة الأولى يعمل مع نيوم وشركة المياه الوطنية ووزارة البلديات والإسكان والهيئة الملكية للجبيل وينبع وحديقة الملك سلمان والمحميات الملكية. مبنية بـ Next.js 16 (App Router) وReact 19 مع Static Export على Vercel، وتجهيز شامل للـ Technical SEO وGEO وهيدرز أمان متكاملة.",
+  "techStack": [
+   "Next.js 16",
+   "React 19",
+   "TypeScript",
+   "Tailwind CSS 4",
+   "Framer Motion",
+   "Static Export",
+   "Vercel"
+  ],
+  "images": [
+   "/images/san-united/01-hero-en.png"
+  ],
+  "browserScreens": [
+   {
+    "src": "/images/san-united/01-hero-en.png",
+    "labelEn": "Home (EN)",
+    "labelAr": "الرئيسية (EN)",
+    "path": "/en/",
+    "captionEn": "English hero with First-Grade classification panel, 367 fleet units & 41 projects overview",
+    "captionAr": "الواجهة الإنجليزية مع لوحة التصنيف من الدرجة الأولى وأرقام الأسطول والمشاريع"
+   },
+   {
+    "src": "/images/san-united/02-hero-ar.png",
+    "labelEn": "Home (AR · RTL)",
+    "labelAr": "الرئيسية (عربي RTL)",
+    "path": "/ar/",
+    "captionEn": "Default Arabic RTL corporate hero with trilingual switcher (AR / EN / FR) and Company Profile widget",
+    "captionAr": "الواجهة العربية الافتراضية RTL مع مبدّل اللغات الثلاث (عربي / إنجليزي / فرنسي) وبروفايل الشركة 2026"
+   },
+   {
+    "src": "/images/san-united/04-projects-grid.png",
+    "labelEn": "41 Projects",
+    "labelAr": "41 مشروعاً",
+    "path": "/en/projects/",
+    "captionEn": "Filterable 41-project register across active contracts, completed works & authority badges",
+    "captionAr": "سجل تفاعلي لـ 41 مشروعاً مع فلاتر الحالة والتصنيف وشعارات الجهات المالكة ونسب الإنجاز"
+   },
+   {
+    "src": "/images/san-united/05-case-study-trojena.png",
+    "labelEn": "NEOM Case Study",
+    "labelAr": "دراسة حالة نيوم",
+    "path": "/en/projects/trojena-lake-earthworks/",
+    "captionEn": "Engineering case study page for Trojena Lake earthworks & rock cutting (NEOM) with structured specs",
+    "captionAr": "صفحة دراسة حالة هندسية لمشروع أعمال ترابية وقطع صخري لبحيرة تروجينا (نيوم)"
+   },
+   {
+    "src": "/images/san-united/06-fleet-analytics.png",
+    "labelEn": "367 Fleet",
+    "labelAr": "أسطول 367 معدة",
+    "path": "/en/fleet/",
+    "captionEn": "Interactive owned fleet composition analytics covering 367 heavy machines & logistics vehicles",
+    "captionAr": "تحليلات تفاعلية لتكوين الأسطول المملوك (367 معدة ثقيلة وآلية نقل)"
+   },
+   {
+    "src": "/images/san-united/08-dark-overview.png",
+    "labelEn": "Dark Mode",
+    "labelAr": "الوضع الليلي",
+    "path": "/en/",
+    "captionEn": "Dark theme mode with KPI counter bar (+1,721 staff, 367 fleet, 41 projects) and corporate profile",
+    "captionAr": "الوضع الليلي الكامل مع شريط المؤشرات (+1,721 موظف وعامل، 367 معدة، 41 مشروع)"
+   }
+  ],
+  "gallery": [
+   {
+    "src": "/images/san-united/01-hero-en.png",
+    "caption_en": "English homepage hero — First-Grade classification, 367 fleet units, 41 projects & ISO accreditations",
+    "caption_ar": "الواجهة الإنجليزية — التصنيف من الدرجة الأولى، أسطول 367 معدة، 41 مشروعاً واعتمادات ISO",
+    "orientation": "landscape"
+   },
+   {
+    "src": "/images/san-united/02-hero-ar.png",
+    "caption_en": "Default Arabic RTL homepage hero with trilingual switcher (AR / EN / FR) and Company Profile 2026 launcher",
+    "caption_ar": "الواجهة العربية الافتراضية RTL مع مبدّل اللغات الثلاث (عربي / إنجليزي / فرنسي) وعارض بروفايل الشركة 2026",
+    "orientation": "landscape"
+   },
+   {
+    "src": "/images/san-united/04-projects-grid.png",
+    "caption_en": "41-project register with status tabs, category filters, instant search, completion bars & government client badges",
+    "caption_ar": "سجل الـ 41 مشروعاً مع تبويبات الحالة، فلاتر القطاعات، البحث الفوري، نسب الإنجاز وشعارات الجهات الحكومية",
+    "orientation": "landscape"
+   },
+   {
+    "src": "/images/san-united/05-case-study-trojena.png",
+    "caption_en": "Engineering case study page — Trojena Lake Earthworks & Rock Cutting executed for NEOM",
+    "caption_ar": "صفحة دراسة حالة هندسية — الأعمال الترابية والقطع الصخري لبحيرة تروجينا لصالح نيوم",
+    "orientation": "landscape"
+   },
+   {
+    "src": "/images/san-united/06-fleet-analytics.png",
+    "caption_en": "Interactive fleet composition analytics chart across 9 equipment categories (367 owned units)",
+    "caption_ar": "مخطط تفاعلي لتحليل تكوين الأسطول المملوك عبر 9 فئات (367 معدة وآلية)",
+    "orientation": "landscape"
+   },
+   {
+    "src": "/images/san-united/07-fleet-categories.png",
+    "caption_en": "Fleet equipment directory cards showing heavy machinery brands, counts and category shares",
+    "caption_ar": "بطاقات سجل معدات الأسطول مع الماركات والأعداد ونسبة كل فئة",
+    "orientation": "landscape"
+   },
+   {
+    "src": "/images/san-united/08-dark-overview.png",
+    "caption_en": "Dark mode corporate overview with KPI counters and Vision 2030 capabilities summary",
+    "caption_ar": "الوضع الليلي لقسم «من نحن» مع عدادات الأداء الرئيسية وقدرات الشركة ضمن رؤية السعودية 2030",
+    "orientation": "landscape"
+   }
+  ],
+  "liveDemoUrl": "https://www.san-united.com",
+  "privateRepo": true,
+  "category": "Web",
+  "role": "Owned the complete 2026 platform from discovery to production deployment: full UX/UI redesign, Next.js 16 (App Router) static-export architecture, trilingual localization (AR RTL / EN / FR) with dark/light theming, all 41 engineering case studies with Lightbox galleries, the interactive 367-unit fleet & 18-accreditation registries, QHSE hub, 36-page profile viewer, 8-region interactive KSA map, Technical SEO & GEO (`JSON-LD`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, Google Search Console & Bing Webmaster verification), and security header hardening on Vercel.",
+  "roleAr": "تولّيت التصميم والتطوير الكامل للنسخة الجديدة 2026 من الفكرة حتى النشر الفعلي: إعادة التصميم الكاملة للواجهات، معمارية الواجهة بـ Next.js 16 (App Router) مع Static Export، دعم 3 لغات (عربي RTL افتراضي، إنجليزي، فرنسي) والوضع الليلي/النهاري، بناء 41 صفحة دراسة حالة هندسية بمعرض Lightbox، سجل الأسطول التفاعلي (367 معدة) وسجل 18 اعتماداً وشهادة ISO/EFQM، قسم QHSE، عارض البروفايل التفاعلي (36 صفحة + PDF)، خريطة المقر وانتشار المشاريع في 8 مناطق، التجهيز الكامل للـ Technical SEO وGEO (`JSON-LD`، `sitemap.xml`، `llms.txt` و`llms-full.txt`، وتوثيق Google Search Console وBing Webmaster Tools)، وإعداد هيدرز الأمان الكاملة والنشر على Vercel.",
+  "status": "Live in production at san-united.com — verified on Google Search Console & Bing Webmaster Tools with full Technical SEO, GEO, and security headers.",
+  "statusAr": "منشور ويعمل فعلياً على san-united.com — موثّق في Google Search Console وBing Webmaster Tools مع تجهيز كامل للـ Technical SEO وGEO وهيدرز الأمان.",
+  "problemSolved": "A First-Grade Saudi general contractor executing mega-projects for NEOM, National Water Company, and King Salman Park needs a digital presence that matches the scale of its field operations when government authorities, tender committees, and international JV partners evaluate company capabilities.\n\nThe 2026 redesign replaces a static brochure site with a structured, auditable engineering platform: 41 searchable project case studies, a live 367-machine fleet breakdown, verifiable ISO/EFQM and QHSE documentation, an interactive 36-page company profile, and machine-readable SEO/GEO metadata built for both Google and AI search engines.",
+  "problemSolvedAr": "مقاول عام سعودي مصنّف من الدرجة الأولى ينفّذ مشاريع كبرى لنيوم وشركة المياه الوطنية وحديقة الملك سلمان يحتاج منصة رقمية تعكس حجم قدراته الميدانية أمام الجهات الحكومية ولجان المناقصات والشركاء الدوليين عند تقييم التأهيل الفني.\n\nالنسخة الجديدة 2026 استبدلت الموقع التعريفي التقليدي بمنصة هندسية منظّمة وقابلة للتدقيق: 41 دراسة حالة هندسية قابلة للبحث والتصفية، سجل تفصيلي تفاعلي لأسطول 367 معدة وآلية، توثيق كامل للسلامة والجودة وشهادات ISO/EFQM، عارض بروفايل تفاعلي 36 صفحة، وبنية SEO وGEO جاهزة لمحركات البحث ومحركات الذكاء الاصطناعي.",
+  "stats": [
+   {
+    "label": "Project case studies",
+    "labelAr": "دراسة حالة هندسية",
+    "value": "41"
+   },
+   {
+    "label": "Owned fleet units",
+    "labelAr": "معدة وآلية بالأسطول",
+    "value": "367"
+   },
+   {
+    "label": "ISO & EFQM accreditations",
+    "labelAr": "اعتماداً وشهادة ISO/EFQM",
+    "value": "18"
+   },
+   {
+    "label": "Languages (AR · EN · FR)",
+    "labelAr": "لغات (عربي · إنجليزي · فرنسي)",
+    "value": "3"
+   }
+  ],
+  "keyFeatures": [
+   "Trilingual corporate platform — Arabic RTL default, English, and French — with seamless light & dark theme modes.",
+   "41 engineering project case study pages with Lightbox photo galleries, authority attribution, completion tracking, and full internal linking.",
+   "Dedicated QHSE hub (HSE / QA / QC) covering safety protocols, quality assurance, and environmental standards.",
+   "Interactive 367-unit owned fleet registry with equipment categories, brand breakdowns, and composition analytics.",
+   "18 official accreditations & ISO/EFQM certifications registry plus an interactive 36-page company profile viewer & PDF download.",
+   "Interactive headquarters map plus a Kingdom-wide project footprint map spanning 8 regions across Saudi Arabia.",
+   "Complete Technical SEO & GEO suite: rich `JSON-LD` Schema, `sitemap.xml`, `llms.txt` & `llms-full.txt`, plus Google Search Console & Bing Webmaster verification.",
+   "Hardened security headers (`CSP`, `HSTS`, `X-Frame-Options` clickjacking protection) deployed as a fast static export on Vercel."
+  ],
+  "keyFeaturesAr": [
+   "موقع مؤسسي بـ 3 لغات (عربي RTL افتراضي، إنجليزي، فرنسي) مع وضع ليلي/نهاري متكامل.",
+   "41 صفحة دراسة حالة هندسية للمشاريع مع معرض صور Lightbox وتوثيق الجهات المالكة وربط داخلي كامل.",
+   "قسم متكامل للسلامة والصحة المهنية والجودة (QHSE: HSE / QA / QC) يعرض معايير التنفيذ الميداني.",
+   "سجل أسطول مملوك تفاعلي يضم 367 معدة وآلية مع تحليلات التكوين وتفاصيل الفئات والماركات.",
+   "سجل 18 اعتماداً وشهادة ISO/EFQM، بالإضافة إلى عارض بروفايل تفاعلي 36 صفحة + تحميل PDF مباشر.",
+   "خريطة مقر تفاعلية + خريطة انتشار للمشاريع تغطي 8 مناطق مختلفة في المملكة العربية السعودية.",
+   "تجهيز كامل للـ Technical SEO وGEO (`JSON-LD` Schema، `sitemap.xml`، `llms.txt` و`llms-full.txt`، وتوثيق Google Search Console وBing Webmaster Tools).",
+   "هيدرز أمان كاملة (`CSP`، `HSTS`، وحماية Clickjacking) مع تصدير ثابت `Static Export` فائق السرعة على Vercel."
+  ],
+  "overview": "Built on Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, and Framer Motion, compiled as a pre-rendered `Static Export` on Vercel so every one of the 120+ localized routes serves instantly from the edge.\n\nEach domain dataset — 41 projects, 367 fleet assets across 9 categories, 18 ISO/EFQM accreditations, QHSE metrics, and 8 regional project clusters — is strongly typed in TypeScript and linked across `/ar/`, `/en/`, and `/fr/` with synchronized `hreflang` alternates and structured internal cross-links.",
+  "overviewAr": "الموقع مبني بـ Next.js 16 (App Router) وReact 19 وTypeScript وTailwind CSS 4 وFramer Motion مع تفعيل `Static Export` على Vercel لضمان تحميل فوري لأكثر من 120 مساراً محلياً عبر الـ Edge.\n\nكل مجموعة بيانات — الـ 41 مشروعاً، أسطول الـ 367 معدة عبر 9 فئات، الـ 18 اعتماداً وشهادة، أقسام الـ QHSE، وتوزيع المشاريع على 8 مناطق — مكتوبة بأنواع TypeScript صارمة ومربوطة بالكامل بين `/ar/` و`/en/` و`/fr/` مع وسوم `hreflang` متزامنة وربط داخلي متكامل.",
+  "techHighlights": [
+   {
+    "title": "Trilingual Static Export (AR · EN · FR)",
+    "titleAr": "تصدير ثابت بثلاث لغات (عربي · إنجليزي · فرنسي)",
+    "body": "Pre-renders all Arabic RTL, English, and French routes at build time with `Next.js 16` App Router, strict `hreflang` alternates, and zero-flash dark/light theming.",
+    "bodyAr": "توليد مسبق لكل مسارات العربي RTL والإنجليزي والفرنسي وقت البناء بـ `Next.js 16` App Router مع وسوم `hreflang` دقيقة ووضع ليلي/نهاري بدون وميض."
+   },
+   {
+    "title": "41 Case Studies, Fleet Analytics & Profile Viewer",
+    "titleAr": "41 دراسة حالة وتحليلات الأسطول وعارض البروفايل",
+    "body": "Dedicated engineering pages with Lightbox galleries and cross-linked authorities, paired with interactive 367-unit fleet charts, an 8-region KSA map, and an embedded 36-page profile reader.",
+    "bodyAr": "صفحات هندسية متكاملة بمعرض Lightbox وربط بين المشاريع والجهات المالكة، إلى جانب مخططات أسطول 367 معدة، خريطة 8 مناطق بالمملكة، وعارض بروفايل تفاعلي 36 صفحة."
+   },
+   {
+    "title": "Technical SEO & Generative Engine Optimization (GEO)",
+    "titleAr": "تجهيز Technical SEO وGEO لمحركات البحث والذكاء الاصطناعي",
+    "body": "Comprehensive `JSON-LD` structured data, multilingual `sitemap.xml`, `llms.txt` and `llms-full.txt` knowledge manifests, verified in both Google Search Console and Bing Webmaster Tools.",
+    "bodyAr": "بيانات منظّمة `JSON-LD` شاملة، و`sitemap.xml` متعدد اللغات، وملفات `llms.txt` و`llms-full.txt` لمحركات الذكاء الاصطناعي، مع توثيق رسمي في Google Search Console وBing Webmaster Tools."
+   },
+   {
+    "title": "Hardened Production Security Headers",
+    "titleAr": "هيدرز أمان متقدمة لبيئة الإنتاج",
+    "body": "Configured strict `Content-Security-Policy` (CSP), `HSTS`, `X-Frame-Options: SAMEORIGIN`, and `Referrer-Policy` headers on Vercel to protect corporate trust and prevent clickjacking.",
+    "bodyAr": "تطبيق سياسات `Content-Security-Policy` (CSP) و`HSTS` و`X-Frame-Options: SAMEORIGIN` و`Referrer-Policy` على Vercel لحماية الموقع ومنع هجمات الـ Clickjacking."
+   }
+  ],
+  "challenges": "Balancing rich visual storytelling — 41 photo-heavy engineering case studies, interactive maps, Framer Motion choreography, and a 36-page company profile viewer — with strict Core Web Vitals, static-export constraints across three languages (including RTL layout parity), and a tight Content Security Policy required disciplined asset optimization and clean static route generation.",
+  "challengesAr": "تحقيق التوازن بين المحتوى البصري الغني — 41 دراسة حالة بالصور، خرائط تفاعلية، حركات Framer Motion، وعارض بروفايل 36 صفحة — وبين سرعة التحميل ومعايير Core Web Vitals وقيود الـ Static Export عبر 3 لغات (مع تناسق كامل لـ RTL) وسياسة CSP صارمة تطلّب تحسيناً دقيقاً للأصول وبنية توليد مسارات ثابتة نظيفة."
+ },
+ {
   "title": "SallaX — Cross-Platform E-Commerce App Built with Flutter",
   "titleAr": "سلة — تطبيق تجارة إلكترونية متعدد المنصات بـ Flutter",
   "shortTitle": "SallaX",

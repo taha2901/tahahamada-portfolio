@@ -1,0 +1,52 @@
+# Eng. Taha Hamada — Flutter & Web Developer (Flutter · Next.js)
+
+> Official portfolio of Eng. Taha Hamada (م. طه حمادة), a Flutter & Web Developer (Flutter · Next.js) based in Riyadh, Saudi Arabia. Specializing in cross-platform mobile and Windows desktop applications (Flutter / Dart) and high-performance, multilingual corporate web platforms (Next.js, React, TypeScript, Technical SEO & GEO).
+
+## Identity & Profiles
+
+- **Name:** Eng. Taha Hamada (Taha Hamada / م. طه حمادة)
+- **Role:** Flutter & Web Developer (Flutter · Next.js)
+- **Location:** Riyadh, Saudi Arabia (Open to on-site & remote)
+- **Education:** B.Sc. Computer Science, Faculty of Computers & Information, Assiut University (2020–2024, Very Good)
+- **Portfolio (English):** https://tahahamada.vercel.app/en
+- **Portfolio (Arabic):** https://tahahamada.vercel.app/ar
+- **LinkedIn:** https://www.linkedin.com/in/taha-hamada
+- **GitHub:** https://github.com/taha2901
+- **Email:** tahahamada2901@gmail.com
+
+## Flagship Corporate Web Platform (2026)
+
+### San United General Contracting — Official Corporate Platform (2026)
+- **Live URL:** https://www.san-united.com
+- **Case Study (EN):** https://tahahamada.vercel.app/en/work/san-united
+- **Case Study (AR):** https://tahahamada.vercel.app/ar/work/san-united
+- **Developer & Architect:** Eng. Taha Hamada is the designer and full-stack frontend developer of the official 2026 corporate platform for **San United General Contracting (شركة سان المتحدة للمقاولات العامة)**, a First-Grade classified Saudi general contractor executing major infrastructure projects for NEOM, National Water Company, Ministry of Municipalities & Housing, Royal Commission for Jubail & Yanbu, King Salman Park, and the Royal Reserves.
+- **Role:** Full Redesign, Frontend Architecture, Technical SEO, GEO & Production Deployment (2026).
+- **Tech Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Framer Motion, Static Export, Vercel.
+- **Key Highlights:**
+  - Trilingual platform: Arabic RTL (default), English, and French with light/dark theme modes.
+  - 41 engineering project case study pages with Lightbox galleries and complete internal linking.
+  - Dedicated QHSE hub (HSE / QA / QC), interactive 367-unit owned fleet registry with composition analytics, 18 accreditations & ISO/EFQM certifications registry, and an interactive 36-page company profile viewer with PDF download.
+  - Interactive headquarters map and an 8-region Saudi Arabia project footprint map.
+  - Full Technical SEO & GEO setup (JSON-LD Schema, `sitemap.xml`, `llms.txt`, `llms-full.txt`, Google Search Console & Bing Webmaster Tools verification) and hardened security headers (CSP, HSTS, Clickjacking protection).
+
+## Featured Flutter Mobile & Desktop Projects
+
+- [Elmester — Student-Tracking Platform for Private Tutors](https://tahahamada.vercel.app/en/work/elmester): Cross-platform Flutter & Firebase app connecting private tutors with parents in real time.
+- [Almofid Center — Tutoring Center Management System](https://tahahamada.vercel.app/en/work/almofid-center): 26-screen Windows desktop application (Flutter + SQLite) with barcode attendance, financials, and teacher accounting.
+- [Sofrety — Flutter + Firebase Food Delivery App](https://tahahamada.vercel.app/en/work/sofrety): End-to-end food ordering, live order tracking, and in-app chat.
+- [Beitna — Household Expense Manager](https://tahahamada.vercel.app/en/work/beitna): Arabic-first personal and family finance tracker built with Flutter.
+- [SallaX — Cross-Platform E-Commerce App](https://tahahamada.vercel.app/en/work/sallax): 15-feature Flutter storefront with Stripe checkout, OpenStreetMap address picking, and dedicated desktop layouts.
+- [LearnFlow — Flutter + Supabase E-Learning Platform](https://tahahamada.vercel.app/en/work/e-learning): Course catalog, enrolled video player, reviews, and wishlists.
+- [POS System — Point of Sale for Retail](https://tahahamada.vercel.app/en/work/pos-system): Multi-branch Windows retail POS with inventory, invoices, permissions, and profit reporting.
+
+## Published Apps on the Apple App Store
+
+- **Yama Vet:** https://apps.apple.com/app/id6476448659 (Veterinary clinic mobile app)
+- **Yama Admin:** https://apps.apple.com/app/id6477798681 (Admin companion app)
+
+## Core Services
+
+1. **Flutter App Development:** Cross-platform Android, iOS, and Windows desktop applications with Clean Architecture, Bloc/Cubit, Firebase, Supabase, and Arabic RTL polish.
+2. **Corporate Web Platforms (Next.js & SEO):** Multilingual Next.js & React corporate websites engineered for Core Web Vitals, RTL/LTR fidelity, Technical SEO, GEO (`JSON-LD`, `sitemap.xml`, `llms.txt`), and production security headers.
+3. **Idea to Product, API Integration, UI Implementation & Store/Cloud Deployment.**

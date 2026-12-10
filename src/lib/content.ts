@@ -17,6 +17,15 @@ export type GalleryItem = {
   group_ar?: string;
 };
 
+export type BrowserScreen = {
+  src: string;
+  labelEn: string;
+  labelAr: string;
+  path?: string;
+  captionEn?: string;
+  captionAr?: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -30,6 +39,11 @@ export type Project = {
   category: "Mobile" | "Desktop" | "Web";
   techStack: string[];
   images: string[];
+  coverAr?: string;
+  browserPreview?: boolean;
+  browserScreens?: BrowserScreen[];
+  client?: string;
+  clientAr?: string;
   imageCaptions?: string[];
   imageCaptionsAr?: string[];
   gallery?: GalleryItem[];
@@ -63,7 +77,7 @@ export type Project = {
 };
 
 export const projects = projectsData as unknown as Project[];
-export const featuredSlugs = ["elmester", "almofid-center", "sofrety", "beitna", "sallax", "e-learning", "pos-system"];
+export const featuredSlugs = ["san-united", "elmester", "almofid-center", "sofrety", "beitna", "sallax", "e-learning", "pos-system"];
 export const featured = featuredSlugs.map((s) => projects.find((p) => p.slug === s)!).filter(Boolean);
 export const archive = projects.filter((p) => !featuredSlugs.includes(p.slug));
 
@@ -78,7 +92,8 @@ export const services = servicesData as { title: string; titleAr: string; descri
 
 export const profile = {
   name: { en: "Taha Hamada", ar: "طه حمادة" },
-  role: { en: "Flutter Developer", ar: "مطوّر Flutter" },
+  fullName: { en: "Eng. Taha Hamada", ar: "م. طه حمادة" },
+  role: { en: "Flutter & Web Developer (Flutter · Next.js)", ar: "مطوّر Flutter وويب (Flutter · Next.js)" },
   email: "tahahamada2901@gmail.com",
   phone: "+20 106 125 7703",
   whatsapp: "https://wa.me/201061257703",
@@ -108,12 +123,13 @@ export const experience: { period: Bi; title: Bi; org: string; place: Bi; points
   },
   {
     period: { en: "2024 — Present", ar: "2024 — الآن" },
-    title: { en: "Freelance Flutter Developer", ar: "مطوّر Flutter فريلانس" },
+    title: { en: "Freelance Flutter & Web Developer", ar: "مطوّر Flutter وويب فريلانس" },
     org: "Independent",
-    place: { en: "Egypt", ar: "مصر" },
+    place: { en: "Riyadh & Remote", ar: "الرياض وعن بُعد" },
     points: [
-      { en: "Delivered client systems end to end: Almofid Center (Windows), Elmester (tutor & parents), POS for retail.", ar: "تسليم أنظمة لعملاء من الأول للآخر: سنتر المفيد (ويندوز)، المستر (مدرس وأولياء أمور)، ونظام POS." },
-      { en: "Own the product from requirements and data model to the signed installer in the client's hands.", ar: "مسؤول عن المنتج من المتطلبات وتصميم الداتا لحد النسخة الموقّعة في إيد العميل." },
+      { en: "Designed and engineered the 2026 official trilingual corporate platform for San United General Contracting (Next.js 16, 41 case studies, 367-unit fleet registry, Technical SEO & GEO).", ar: "تصميم وتطوير النسخة الرسمية 2026 لموقع شركة سان المتحدة للمقاولات العامة (Next.js 16، 41 دراسة حالة، سجل 367 معدة، وتجهيز Technical SEO وGEO)." },
+      { en: "Delivered Flutter client systems end to end: Almofid Center (Windows), Elmester (tutor & parents), and retail POS.", ar: "تسليم أنظمة Flutter لعملاء من الأول للآخر: سنتر المفيد (ويندوز)، المستر (مدرس وأولياء أمور)، ونظام POS." },
+      { en: "Own the product from requirements and architecture to signed store releases or Vercel production deployments.", ar: "مسؤول عن المنتج من المتطلبات والمعمارية لحد النسخة الموقّعة أو النشر الفعلي على Vercel." },
     ],
   },
 ];
@@ -126,41 +142,43 @@ export const education = {
 };
 
 export const stack: { label: Bi; items: string[] }[] = [
-  { label: { en: "Core", ar: "الأساس" }, items: ["Flutter", "Dart", "Material 3 & Cupertino", "Animations", "Responsive / Adaptive UI", "Arabic RTL"] },
-  { label: { en: "State & Architecture", ar: "الحالة والمعمارية" }, items: ["Bloc / Cubit", "Provider", "Clean Architecture", "MVVM", "Repository pattern", "SOLID"] },
-  { label: { en: "Backend & Data", ar: "الباك إند والداتا" }, items: ["Firebase (Auth, Firestore, FCM, Storage)", "Supabase", "REST / Dio", "Node.js & Express", "SQLite / Hive", "MongoDB"] },
-  { label: { en: "Ship & Tooling", ar: "النشر والأدوات" }, items: ["App Store & Google Play", "MSIX for Windows", "Git & GitHub", "Postman", "Stripe / payments", "Maps & location"] },
+  { label: { en: "Mobile & Desktop", ar: "الموبايل والديسكتوب" }, items: ["Flutter", "Dart", "Material 3 & Cupertino", "Responsive / Adaptive UI", "Windows Desktop (MSIX)", "Arabic RTL"] },
+  { label: { en: "Web & SEO", ar: "الويب والـ SEO" }, items: ["Next.js 16 (App Router)", "React 19", "TypeScript", "Tailwind CSS 4", "Framer Motion", "Technical SEO & GEO"] },
+  { label: { en: "State & Backend", ar: "الحالة والباك إند" }, items: ["Bloc / Cubit", "Clean Architecture", "Firebase (Auth, Firestore, FCM)", "Supabase", "REST / Dio", "SQLite / Hive"] },
+  { label: { en: "Ship & Tooling", ar: "النشر والأدوات" }, items: ["App Store & Google Play", "Vercel & Static Export", "JSON-LD & Search Console", "Git & GitHub", "Stripe / Payments", "Maps & Location"] },
 ];
 
 export const process: { title: Bi; body: Bi }[] = [
-  { title: { en: "Understand", ar: "الفهم" }, body: { en: "A short call to pin down users, screens and the one thing the app must do well.", ar: "مكالمة قصيرة نحدد فيها المستخدمين والشاشات والحاجة الأهم اللي التطبيق لازم يعملها صح." } },
-  { title: { en: "Model", ar: "التخطيط" }, body: { en: "Data model, API contract and state design before a single widget is written.", ar: "تصميم الداتا وعقد الـ API وإدارة الحالة قبل ما أكتب أول widget." } },
-  { title: { en: "Build", ar: "التنفيذ" }, body: { en: "Weekly builds you can install and test on your own phone. No black box.", ar: "نسخة كل أسبوع تنزلها وتجربها على موبايلك. مفيش حاجة مستخبية." } },
-  { title: { en: "Ship", ar: "الإطلاق" }, body: { en: "Signed release, store submission, and support after launch.", ar: "نسخة موقّعة، ورفع على المتجر، ومتابعة بعد الإطلاق." } },
+  { title: { en: "Understand", ar: "الفهم" }, body: { en: "A short call to pin down users, screens and the one thing the app must do well.", ar: "مكالمة قصيرة نحدد فيها المستخدمين والشاشات والحاجة الأهم اللي المشروع لازم يعملها صح." } },
+  { title: { en: "Model", ar: "التخطيط" }, body: { en: "Data model, API contract and state design before a single screen is built.", ar: "تصميم الداتا وعقد الـ API وهيكل الحالة والصفحات قبل ما أكتب أول سطر كود." } },
+  { title: { en: "Build", ar: "التنفيذ" }, body: { en: "Weekly builds or live preview URLs you can test directly. No black box.", ar: "نسخة كل أسبوع أو رابط معاينة حي تجربه بنفسك. مفيش حاجة مستخبية." } },
+  { title: { en: "Ship", ar: "الإطلاق" }, body: { en: "Signed store release or production deployment with SEO, security headers, and post-launch support.", ar: "نسخة موقّعة على المتاجر أو إطلاق فعلي بـ SEO وهيدرز أمان ومتابعة بعد الإطلاق." } },
 ];
 
 export const dict = {
   en: {
     nav: { work: "Work", services: "Services", about: "About", contact: "Contact" },
-    available: "Available for new projects",
-    heroA: "I build Flutter apps",
-    heroB: "that run real businesses.",
+    available: "Available for new projects · Flutter & Next.js",
+    heroA: "Flutter apps & web",
+    heroB: "built for real business.",
     heroSub:
-      "Flutter developer with two years of shipping cross-platform apps: tutoring centres, food delivery, retail POS, and two apps live on the App Store. One codebase, Android, iOS and Windows.",
+      "Flutter & Web Developer (Flutter · Next.js) based in Riyadh. I ship cross-platform mobile and Windows apps — including two live on the App Store — alongside high-performance corporate web platforms engineered for Technical SEO and GEO.",
     seeWork: "See the work",
     getInTouch: "Start a project",
     localTime: "Local time in Riyadh",
     based: "Based in",
     relocate: "Open to on-site & remote",
     stats: [
-      ["2", "years shipping Flutter"],
-      ["19", "projects built"],
+      ["2+", "years shipping Flutter & Web"],
+      ["20", "projects delivered"],
       ["2", "apps on the App Store"],
       ["11", "installable builds"],
     ],
     selected: "Selected work",
-    selectedNote: "Client systems and products, each with a full write-up.",
+    selectedNote: "Flagship web platforms, client systems, and mobile products with full write-ups.",
     readCase: "Read case study",
+    visitLive: "Visit Live Site",
+    clientLabel: "Client",
     archive: "More projects",
     archiveNote: "Smaller builds, experiments and earlier work.",
     all: "All",
@@ -168,7 +186,7 @@ export const dict = {
     stackCol: "Stack",
     links: "Links",
     code: "Code",
-    live: "Live",
+    live: "Visit Live Site",
     apk: "APK",
     video: "Demo video",
     privateRepo: "Private repo",
@@ -177,16 +195,16 @@ export const dict = {
     processTitle: "How a project runs",
     aboutTitle: "About",
     aboutA:
-      "I'm Taha, a Flutter developer from Egypt with a Computer Science degree from Assiut University. I care about the parts users never see: a data layer that can be swapped out, streams that keep two phones in sync, and an installer that works on the client's machine the first time.",
+      "I'm Eng. Taha Hamada, a Flutter & Web Developer (Flutter · Next.js) with a Computer Science degree from Assiut University, based in Riyadh. I care about the engineering users rely on without noticing: clean data layers, real-time sync across devices, fast static-exported Next.js platforms, and search-ready technical SEO.",
     aboutB:
-      "Most of my work is for real clients with real constraints. A tutor who needs parents to see attendance live, a centre that runs on 26 screens of Windows software, a shop that needs a till that never loses a sale. I build in Arabic RTL and English with the same care.",
+      "Most of my work is for real clients with real constraints — from a First-Grade Saudi contracting company's trilingual 2026 corporate platform (san-united.com) to a 26-screen Windows tutoring centre system, a live tutor-and-parents app, and retail POS software. I build in Arabic RTL and English with the same care.",
     experienceTitle: "Experience",
     educationTitle: "Education",
     stackTitle: "Toolbox",
-    contactTitle: "Have an app in mind?",
+    contactTitle: "Have an app or website in mind?",
     contactSub: "Tell me what you're building. I usually reply within a day.",
     form: { name: "Your name", email: "Email", type: "Project type", msg: "What are you building?", send: "Send message", sent: "Opening your email app…" },
-    types: ["Mobile app", "Desktop app", "Web", "Other"],
+    types: ["Mobile app", "Corporate website", "Desktop app", "Other"],
     downloadCv: "Download CV",
     cvAr: "Arabic CV",
     backHome: "All work",
@@ -202,30 +220,32 @@ export const dict = {
     numbers: "By the numbers",
     tryIt: "Try it",
     next: "Next project",
-    footer: "Designed and built by Taha Hamada with Next.js.",
+    footer: "Designed and built by Eng. Taha Hamada with Next.js.",
     cat: { Mobile: "Mobile", Desktop: "Desktop", Web: "Web" } as Record<string, string>,
   },
   ar: {
     nav: { work: "الأعمال", services: "الخدمات", about: "عني", contact: "تواصل" },
-    available: "متاح لمشاريع جديدة",
-    heroA: "ببني تطبيقات Flutter",
+    available: "متاح لمشاريع جديدة · Flutter و Next.js",
+    heroA: "تطبيقات Flutter ومواقع ويب",
     heroB: "بتشغّل بيزنس حقيقي.",
     heroSub:
-      "مطوّر Flutter بقالي سنتين بسلّم تطبيقات متعددة المنصات: سناتر تعليمية، توصيل أكل، نقاط بيع، وتطبيقين شغالين على App Store. كود واحد لأندرويد و iOS وويندوز.",
+      "مطوّر تطبيقات Flutter ومواقع ويب (Flutter · Next.js) مقيم في الرياض. أبني تطبيقات موبايل وويندوز متعددة المنصات — منها تطبيقين على App Store — بالإضافة إلى مواقع شركات احترافية عالية الأداء ومُهيّأة بالكامل للـ Technical SEO وGEO.",
     seeWork: "شوف الأعمال",
     getInTouch: "ابدأ مشروعك",
     localTime: "الوقت دلوقتي في الرياض",
     based: "مقيم في",
     relocate: "متاح أونسايت وريموت",
     stats: [
-      ["2", "سنين خبرة في Flutter"],
-      ["19", "مشروع"],
+      ["2+", "سنين خبرة في Flutter وويب"],
+      ["20", "مشروع تم تسليمه"],
       ["2", "تطبيق على App Store"],
       ["11", "نسخة قابلة للتثبيت"],
     ],
     selected: "أعمال مختارة",
-    selectedNote: "أنظمة لعملاء ومنتجات، كل واحد ليه شرح كامل.",
+    selectedNote: "منصات ويب مؤسسية، أنظمة لعملاء، وتطبيقات موبايل — كل مشروع بشرح كامل.",
     readCase: "اقرأ التفاصيل",
+    visitLive: "زيارة الموقع الحي",
+    clientLabel: "العميل",
     archive: "مشاريع تانية",
     archiveNote: "مشاريع أصغر وتجارب وشغل أقدم.",
     all: "الكل",
@@ -233,7 +253,7 @@ export const dict = {
     stackCol: "التقنيات",
     links: "روابط",
     code: "الكود",
-    live: "لايف",
+    live: "زيارة الموقع الحي",
     apk: "APK",
     video: "فيديو ديمو",
     privateRepo: "كود خاص",
@@ -242,16 +262,16 @@ export const dict = {
     processTitle: "المشروع بيمشي إزاي",
     aboutTitle: "عني",
     aboutA:
-      "أنا طه، مطوّر Flutter من مصر وخريج حاسبات ومعلومات جامعة أسيوط. بهتم بالحاجات اللي المستخدم مبيشوفهاش: طبقة داتا ينفع تتبدّل، و streams بتخلّي موبايلين متزامنين، وملف تثبيت يشتغل على جهاز العميل من أول مرة.",
+      "أنا م. طه حمادة، مطوّر Flutter وويب (Flutter · Next.js) مقيم في الرياض وخريج حاسبات ومعلومات جامعة أسيوط. بهتم بالتفاصيل الهندسية اللي المستخدم بيعتمد عليها بدون ما ياخد باله: معمارية نضيفة، مزامنة لحظية، مواقع شركات فائقة السرعة بـ Next.js، وتجهيز قوي لمحركات البحث والذكاء الاصطناعي.",
     aboutB:
-      "أغلب شغلي لعملاء حقيقيين بقيود حقيقية: مدرس محتاج أولياء الأمور يشوفوا الحضور لحظياً، وسنتر شغال على 26 شاشة ويندوز، ومحل محتاج كاشير ميضيّعش ولا عملية بيع. وبشتغل بالعربي RTL والإنجليزي بنفس الاهتمام.",
+      "أغلب شغلي لعملاء حقيقيين بقيود حقيقية: من تطوير النسخة الرسمية 2026 لموقع شركة سان المتحدة للمقاولات العامة (san-united.com) بـ 3 لغات، لسنتر تعليمي شغال على 26 شاشة ويندوز، لتطبيق مدرس وأولياء أمور، لنظام كاشير POS. وبشتغل بالعربي RTL والإنجليزي بنفس الاهتمام.",
     experienceTitle: "الخبرة",
     educationTitle: "التعليم",
     stackTitle: "الأدوات",
-    contactTitle: "عندك فكرة تطبيق؟",
+    contactTitle: "عندك فكرة تطبيق أو موقع؟",
     contactSub: "احكيلي بتبني إيه. غالباً برد في نفس اليوم.",
     form: { name: "اسمك", email: "الإيميل", type: "نوع المشروع", msg: "بتبني إيه؟", send: "ابعت الرسالة", sent: "بيفتح تطبيق الإيميل…" },
-    types: ["تطبيق موبايل", "برنامج ديسكتوب", "ويب", "حاجة تانية"],
+    types: ["تطبيق موبايل", "موقع شركة", "برنامج ديسكتوب", "حاجة تانية"],
     downloadCv: "تحميل السيرة الذاتية",
     cvAr: "السيرة بالإنجليزي",
     backHome: "كل الأعمال",
@@ -267,7 +287,7 @@ export const dict = {
     numbers: "بالأرقام",
     tryIt: "جرّبه",
     next: "المشروع اللي بعده",
-    footer: "تصميم وتنفيذ طه حمادة بـ Next.js.",
+    footer: "تصميم وتنفيذ م. طه حمادة بـ Next.js.",
     cat: { Mobile: "موبايل", Desktop: "ديسكتوب", Web: "ويب" } as Record<string, string>,
   },
 };
